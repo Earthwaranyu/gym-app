@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProgramService {
@@ -22,14 +23,15 @@ public class ProgramService {
     }
 
     public Program getProgramById(Long id) {
-        Program program = programRepository.findById(id);
-        if (program == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Program " + id + " not found");
-        }
-        return program;
+        return programRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Program " + id + " not found"));
     }
 
-    public int countPrograms() {
+    public long countPrograms() {
         return programRepository.count();
+    }
+
+    public List<Program> searchPrograms(String name) {
+        return programRepository.findByNameContainingIgnoreCase(name);
     }
 }

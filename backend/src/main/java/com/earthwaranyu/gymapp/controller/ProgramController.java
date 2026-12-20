@@ -2,10 +2,7 @@ package com.earthwaranyu.gymapp.controller;
 
 import com.earthwaranyu.gymapp.model.Program;
 import com.earthwaranyu.gymapp.service.ProgramService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,7 +27,12 @@ public class ProgramController {
     }
 
     @GetMapping("/count")
-    public int countPrograms() {
+    public long countPrograms() {
         return programService.countPrograms();
+    }
+
+    @GetMapping("/search")
+    public List<Program> searchPrograms(@RequestParam("name") String name) {
+        return programService.searchPrograms(name);
     }
 }

@@ -1,10 +1,23 @@
 package com.earthwaranyu.gymapp.model;
 
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "program_exercises")
 public class ProgramExercise {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String name;
     private int sets;
     private int reps;
     private int restSeconds;
+
+    protected ProgramExercise() {
+    }
 
     public ProgramExercise(String name, int sets, int reps, int restSeconds) {
         if (name == null || name.isBlank()) {
@@ -20,6 +33,10 @@ public class ProgramExercise {
         this.sets = sets;
         this.reps = reps;
         this.restSeconds = restSeconds;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getName() {
