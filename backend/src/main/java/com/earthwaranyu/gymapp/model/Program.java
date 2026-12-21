@@ -26,14 +26,22 @@ public class Program {
     }
 
     public Program(String name) {
-       if (name == null || name.isBlank()) {
-           throw new IllegalArgumentException("Program name cannot be empty");
-       }
-       this.name = name;
+       rename(name);
+    }
+
+    public void rename(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Program name cannot be empty");
+        }
+        this.name = name;
     }
 
     public void addExercise(ProgramExercise exercise) {
        exercises.add(exercise);
+    }
+
+    public void clearExercises() {
+        exercises.clear();
     }
 
     public Long getId() {

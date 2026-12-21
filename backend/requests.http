@@ -1,0 +1,68 @@
+### Create Pull Day
+POST http://localhost:8080/programs
+Content-Type: application/json
+
+{
+  "name": "Pull Day",
+  "exercises": [
+    {"name":  "Pull Ups", "sets":  4, "reps":  8, "restSeconds": 90},
+    {"name":  "Barbell Row", "sets":  3, "reps":  10, "restSeconds": 60}
+  ]
+}
+
+
+### Update Pull Day
+PUT http://localhost:8080/programs/3
+Content-Type: application/json
+
+{
+  "name": "Pull Day A",
+  "exercises": [
+    {"name":  "Chin Ups", "sets":  3, "reps":  10, "restSeconds": 75}
+  ]
+}
+
+
+### Delete Pull Day
+DELETE http://localhost:8080/programs/3
+
+
+### Bad request: 3 mistakes
+POST http://localhost:8080/programs
+Content-Type: application/json
+
+{
+  "name": "",
+  "exercises": [
+    { "name": "Curl", "sets": 0, "reps": 10, "restSeconds": -5 }
+  ]
+}
+
+
+### Bad request
+GET http://localhost:8080/programs/99
+
+
+### Bad request
+DELETE http://localhost:8080/programs/99
+
+
+### Add one exercise to Push Day
+POST http://localhost:8080/programs/1/exercises
+Content-Type: application/json
+
+{ "name": "Cable Fly", "sets": 3, "reps": 12, "restSeconds": 60 }
+
+
+### Program doesn't exist → should be 404
+POST http://localhost:8080/programs/99/exercises
+Content-Type: application/json
+
+{ "name": "Cable Fly", "sets": 3, "reps": 12, "restSeconds": 60 }
+
+
+### Bad exercise → should be 400
+POST http://localhost:8080/programs/1/exercises
+Content-Type: application/json
+
+{ "name": "", "sets": 0, "reps": 12, "restSeconds": 60 }

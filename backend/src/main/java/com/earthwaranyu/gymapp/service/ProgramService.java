@@ -1,7 +1,11 @@
 package com.earthwaranyu.gymapp.service;
 
+import com.earthwaranyu.gymapp.dto.ExerciseRequest;
+import com.earthwaranyu.gymapp.dto.ProgramRequest;
 import com.earthwaranyu.gymapp.model.Program;
+import com.earthwaranyu.gymapp.model.ProgramExercise;
 import com.earthwaranyu.gymapp.repository.ProgramRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -33,5 +37,48 @@ public class ProgramService {
 
     public List<Program> searchPrograms(String name) {
         return programRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    @Transactional
+    public Program createProgram(ProgramRequest request) {
+        Program program = new Program(request.name());
+        addExercisesFromRequest(program, request);
+        return programRepository.save(program);
+    }
+
+    @Transactional
+    public Program updateProgram(Long id, ProgramRequest request) {
+        Program program = getProgramById(id);
+        program.rename(request.name());
+        program.clearExercises();
+        addExercisesFromRequest(program, request);
+        return programRepository.save(program);
+    }
+
+    @Transactional
+    public void deleteProgram(Long id) {
+        Program program = getProgramById(id);
+        programRepository.delete(program);
+    }
+
+    @Transactional
+    public Program addExercise(Long id, ExerciseRequest request) {
+        Program program = getProgramById(id);
+        program.addExercise(new ProgramExercise(
+                request.name(), request.sets(), request.reps(), request.restSeconds()
+        ));
+        return programRepository.save(program);
+    }
+
+    private void addExercisesFromRequest(Program program, ProgramRequest request) {
+        for (ExerciseRequest exerciseRequest : request.exercises()) {
+            ProgramExercise exercise = new ProgramExercise(
+                    exerciseRequest.name(),
+                    exerciseRequest.sets(),
+                    exerciseRequest.reps(),
+                    exerciseRequest.restSeconds()
+            );
+            program.addExercise(exercise);
+        }
     }
 }
