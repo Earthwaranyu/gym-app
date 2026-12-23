@@ -1,6 +1,6 @@
 import {formatTime} from "../utils/formatTime.js";
 
-function ProgramDetail({ program, onBack }) {
+function ProgramDetail({ program, onBack, onDuplicate, onDelete }) {
     return (
         <main className="app">
             <button className="back" onClick={onBack}>Back</button>
@@ -18,6 +18,11 @@ function ProgramDetail({ program, onBack }) {
                     </li>
                 ))}
             </ul>
+            <div className="buttons">
+                <button className="plain" onClick={onDuplicate}>Duplicate</button>
+                <button className="plain" onClick={onDelete}>Delete program</button>
+            </div>
+
         </main>
     )
 }
