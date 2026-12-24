@@ -1,6 +1,10 @@
 import {formatTime} from "../utils/formatTime.js";
+import {useState} from "react";
+import RestTimer from "./RestTimer.jsx";
 
 function ProgramDetail({ program, onBack, onDuplicate, onDelete }) {
+    const [resting, setResting] = useState(null)
+
     return (
         <main className="app">
             <button className="back" onClick={onBack}>Back</button>
@@ -15,6 +19,8 @@ function ProgramDetail({ program, onBack, onDuplicate, onDelete }) {
                         <span className="muted">
                             {exercise.sets} x {exercise.reps}, rest {formatTime(exercise.restSeconds)}
                         </span>
+                        <button className="plain" onClick={() => setResting(exercise)}>Rest</button>
+
                     </li>
                 ))}
             </ul>
@@ -22,6 +28,14 @@ function ProgramDetail({ program, onBack, onDuplicate, onDelete }) {
                 <button className="plain" onClick={onDuplicate}>Duplicate</button>
                 <button className="plain" onClick={onDelete}>Delete program</button>
             </div>
+            {resting && (
+                <RestTimer
+                    key={resting.id}
+                    name={resting.name}
+                    seconds={resting.restSeconds}
+                    onClose={() => setResting(null)}
+                />
+            )}
 
         </main>
     )

@@ -72,11 +72,5 @@ public class Program {
        return total;
     }
 
-    public void printProgram(){
-       System.out.println("Program: " + name);
-       for (ProgramExercise exercise : exercises) {
-           System.out.println("  - " + exercise);
-       }
-       System.out.println("Total sets: " + getTotalSets());
-    }
+
 }
